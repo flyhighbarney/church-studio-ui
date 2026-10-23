@@ -1,0 +1,499 @@
+/* ------------------------------------------------------------------------- *
+ * Studio: a variant of Yami in the look of the Sound Desk
+ * (decision-console-look): pure black, rounded panels, the Onest font, and
+ * one colour per meaning:
+ *   blue   #4D9DFF  Preview, and what you can pick
+ *   yellow #FFC93C  Replay, a transition under way
+ *   red    #FF3B4E  Live (what goes out; outlined until streaming), recording, mute
+ *
+ * The surfaces and corners below are the plugin's (church-control
+ * church-style.hpp); context/tools/look-check.mjs checks the two agree.
+ *
+ * A variant only overrides Yami's variables and appends rules, so every OBS
+ * control stays where it is and works as before. Onest ships with the Church
+ * Control plugin; without it the theme falls back to Segoe UI.
+ * Install: copy to %APPDATA%\obs-studio\themes\, then Settings → Appearance →
+ * Theme "Yami", Style "Studio".
+ * ------------------------------------------------------------------------- */
+
+@OBSThemeMeta {
+    name: 'Studio';
+    id: 'org.gladtidings.Yami.Studio';
+    extends: 'com.obsproject.Yami';
+    author: 'Glad Tidings Media';
+    dark: 'true';
+}
+
+@OBSThemeVars {
+    /* Neutrals, lightest (grey1) to darkest (grey8) */
+    --grey1: #6B6B6B;
+    --grey2: #4A4A4A;
+    --grey3: #2E2E2E;
+    --grey4: #222222;
+    --grey5: #1F1F1F;
+    --grey6: #161616;
+    --grey7: #0D0D0D;
+    --grey8: #000000;
+
+    /* The plugin's kWindow, kPanel, kCard, kControl, kHover, kLine */
+    --studio_bg: #0A0A0A;
+    --studio_surface: #0D0D0D;
+    --studio_card: #141414;
+    --studio_surface2: #1F1F1F;
+    --studio_hover: #2A2A2A;
+    --studio_line: #222222;
+    --studio_text: #F5F5F5;
+    --studio_muted: #8F8F8F;
+    --studio_cap: #EDEDED;
+    --studio_raised: #3A3A3A;
+    --studio_off: #101010;
+    --studio_meter_off: #1A1A1A;
+    --studio_disabled: #666666;
+    --studio_icon: #B8B8B8;
+    --studio_ink: #000000;
+    --studio_white: #FFFFFF;
+    --studio_blue: #4D9DFF;
+    --studio_blue_hover: #63AAFF;
+    --studio_blue_pressed: #3F8AE6;
+    --studio_yellow: #FFC93C;
+    --studio_yellow_pressed: #E6B02E;
+    --studio_live: #FF3B4E;
+    /* Solid Live fills under white text: #FF3B4E gives white only 3.5:1,
+       this deeper red 4.7:1 (WCAG AA). Outlines and red text keep #FF3B4E. */
+    --studio_live_fill: #E0243A;
+    --studio_live_hover: #FF5A6A;
+    --studio_live_pressed: #C21D31;
+    --studio_good: #30D158;
+    --studio_good_dim: #0F3A1C;
+    /* Theme only: the dim zones behind OBS's own meters. */
+    --studio_yellow_dim: #4A3A12;
+    --studio_live_dim: #4A1219;
+    /* Theme only: a checked check box that can't be changed. */
+    --studio_blue_dim: #27496F;
+    --studio_tick: #949494;
+
+    --bg_window: var(--studio_bg);
+    --bg_base: var(--studio_surface);
+    --bg_preview: var(--studio_bg);
+
+    /* Blue is the one selection colour, always under black text: the rules
+       below set black wherever Yami puts white text on --primary. */
+    --primary: var(--studio_blue);
+    --primary_light: var(--studio_blue_hover);
+    --primary_lighter: var(--studio_blue);
+    --primary_dark: var(--studio_blue_pressed);
+    --primary_darker: var(--studio_surface);
+
+    --warning: var(--studio_yellow);
+    --danger: var(--studio_live);
+
+    --text: var(--studio_text);
+    --text_light: var(--studio_text);
+    --text_muted: var(--studio_muted);
+    --highlight_color: var(--studio_blue);
+
+    /* kControlRadius, and kPanelRadius for panels */
+    --border_radius: 7px;
+    --border_radius_small: 5px;
+    --border_radius_large: 12px;
+    --border_color: var(--studio_line);
+
+    --input_bg: var(--studio_surface2);
+    --input_bg_hover: var(--studio_hover);
+    --input_bg_focus: var(--studio_surface2);
+    --input_border: var(--studio_surface2);
+    --input_border_hover: var(--studio_hover);
+    --input_border_focus: var(--studio_blue);
+
+    --list_item_bg_selected: var(--studio_blue);
+    --list_item_bg_hover: var(--studio_hover);
+
+    --button_bg: var(--studio_surface2);
+    --button_bg_hover: var(--studio_hover);
+    --button_bg_down: var(--studio_surface);
+    --button_bg_disabled: var(--studio_surface);
+    --button_border: var(--studio_surface2);
+    --button_border_hover: var(--studio_hover);
+    --button_border_focus: var(--studio_blue);
+
+    --tab_bg: var(--studio_surface);
+    --tab_bg_hover: var(--studio_hover);
+    --tab_bg_down: var(--studio_surface2);
+    --tab_border: var(--studio_line);
+    --tab_border_focus: var(--studio_blue);
+    --tab_border_selected: var(--studio_blue);
+
+    --scrollbar_size: 10px;
+    --scrollbar_handle: var(--studio_hover);
+    --scrollbar_bg: var(--studio_surface);
+    --scrollbar_hover: var(--studio_raised);
+    --scrollbar_down: var(--grey1);
+    --scrollbar_border: var(--studio_surface);
+
+    --palette_highlight: var(--studio_blue);
+    --palette_highlightedText: var(--studio_ink);
+    --palette_link: var(--studio_blue);
+    --palette_linkVisited: var(--studio_blue);
+}
+
+QWidget {
+    font-family: "Onest", "Segoe UI Variable Text", "Segoe UI", sans-serif;
+    selection-color: var(--studio_ink);
+}
+
+/* Onest sits taller than Segoe UI; OBS's fixed-height context bar
+   (Properties, Filters) would clip it. */
+#contextContainer QPushButton {
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+
+/* Panels: one rounded box, title strip and body together, no outline */
+QMainWindow::separator {
+    width: 8px;
+    height: 8px;
+}
+QDockWidget::title {
+    background-color: var(--studio_surface);
+    color: var(--studio_text);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 12px 4px 12px;
+    border: none;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+OBSDock > QWidget {
+    background: var(--studio_surface);
+    border: none;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+/* Lists: rows light up on hover; the picked one gets a blue edge */
+QListWidget::item:selected,
+QListView::item:selected,
+SourceTree::item:selected {
+    background-color: var(--studio_surface2);
+    color: var(--studio_text);
+    border-left: 3px solid var(--studio_blue);
+    border-radius: 7px;
+}
+QListWidget::item:hover,
+SourceTree::item:hover {
+    background-color: var(--studio_card);
+    border-radius: 7px;
+}
+/* Yami lights a picked row blue under the pointer; here it stays grey */
+QListView::item:selected:hover,
+QListWidget::item:selected:hover {
+    background: var(--studio_hover);
+    color: var(--studio_text);
+    border: none;
+    border-left: 3px solid var(--studio_blue);
+}
+
+/* Blue under black text wherever Yami fills with --primary */
+QPushButton:checked,
+QToolButton:checked,
+.btn-tool:checked,
+SourceSelectButton:checked,
+QMenuBar::item:selected,
+.list-grid SceneTree::item:selected,
+.list-grid SceneTree::item:checked,
+#ytEventList .row-selected,
+#ytEventList .row-selected:hover,
+.bg-primary,
+.button-primary:hover,
+.button-primary:focus,
+QComboBox QAbstractItemView::item:selected,
+QComboBox QAbstractItemView::item:hover,
+idian--Row QComboBox QAbstractItemView::item:selected,
+#pauseRecordButton:!hover:!pressed.state-active,
+#pauseRecordButton:hover:!pressed.state-active {
+    color: var(--studio_ink);
+}
+.button-primary {
+    color: var(--studio_ink);
+}
+
+/* Preview and Program labels as tags. Church Control sets churchTag on
+   them: "preview" (blue), "program" (red outline: what goes out, not
+   streaming), "live" (solid red: streaming). Both say "Live". */
+QLabel[churchTag="preview"],
+QLabel[churchTag="program"],
+QLabel[churchTag="live"] {
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: var(--border_radius_small);
+    padding: 2px 8px;
+    margin-bottom: 4px;
+}
+QLabel[churchTag="preview"] { background: var(--studio_blue); color: var(--studio_ink); }
+QLabel[churchTag="program"] { background: transparent; color: var(--studio_live); border: 1px solid var(--studio_live); padding: 1px 7px; }
+QLabel[churchTag="live"] { background: var(--studio_live_fill); color: var(--studio_white); }
+
+/* Buttons: the Console's: soft, borderless, 7px corners */
+QPushButton {
+    border-radius: 7px;
+}
+
+/* Menus, as in the Console: the item under the pointer is blue, text black */
+QMenu {
+    background: var(--studio_card);
+    border: 1px solid var(--studio_hover);
+}
+QMenu::item:selected,
+QMenu > QWidget:selected,
+QMenu::item:selected:hover,
+QMenu::item:selected:focus {
+    background: var(--studio_blue);
+    border-color: var(--studio_blue);
+    color: var(--studio_ink);
+}
+
+/* Scrollbars: a slim rounded handle */
+QScrollBar::handle {
+    border-radius: 5px;
+}
+
+/* OBS's own Controls dock, when it is shown: Live and recording are red,
+   replay yellow, virtual camera and studio mode blue (text black on them). */
+#streamButton:!hover:!pressed.state-active,
+#streamButton:hover:!pressed.state-active,
+#broadcastButton:!hover:!pressed.state-active,
+#broadcastButton:hover:!pressed.state-active,
+#recordButton:!hover:!pressed.state-active,
+#recordButton:hover:!pressed.state-active {
+    background-color: var(--studio_live_fill);
+    border-color: var(--studio_live_fill);
+    color: var(--studio_white);
+}
+#replayBufferButton:!pressed.state-active {
+    background-color: var(--studio_yellow);
+    border-color: var(--studio_yellow);
+    color: var(--studio_ink);
+}
+#virtualCamButton:!pressed.state-active,
+#modeSwitch:!hover:!pressed.state-active,
+#modeSwitch:hover:!pressed.state-active {
+    background-color: var(--studio_blue);
+    border-color: var(--studio_blue);
+    color: var(--studio_ink);
+}
+
+/* Faders: a light cap on a dark groove, like a desk */
+QSlider::groove:vertical,
+QSlider::groove:horizontal {
+    background: var(--studio_bg);
+    border: none;
+    border-radius: 2px;
+}
+QSlider::groove:vertical { width: 4px; }
+QSlider::groove:horizontal { height: 4px; }
+QSlider::handle:vertical {
+    background: var(--studio_cap);
+    border: none;
+    border-radius: 3px;
+    height: 16px;
+    margin: 0 -10px;
+}
+QSlider::handle:horizontal {
+    background: var(--studio_cap);
+    border: none;
+    border-radius: 3px;
+    width: 16px;
+    margin: -8px 0;
+}
+QSlider::sub-page:horizontal,
+QSlider::add-page:vertical {
+    background: var(--studio_line);
+}
+
+/* Meters: like a traffic light - green when normal, yellow when loud, red when clipping */
+VolumeMeter {
+    qproperty-backgroundNominalColor: var(--studio_good_dim);
+    qproperty-backgroundWarningColor: var(--studio_yellow_dim);
+    qproperty-backgroundErrorColor: var(--studio_live_dim);
+    qproperty-foregroundNominalColor: var(--studio_good);
+    qproperty-foregroundWarningColor: var(--studio_yellow);
+    qproperty-foregroundErrorColor: var(--studio_live);
+    qproperty-majorTickColor: var(--studio_tick);
+    qproperty-minorTickColor: var(--grey2);
+}
+
+/* Status bar: quiet grey */
+OBSBasicStatusBar {
+    background: var(--studio_bg);
+    border-top: none;
+    color: var(--studio_muted);
+}
+
+/* Mixer: a muted channel's mute button turns red, as in the design */
+.btn-mute.checked {
+    background: var(--studio_live);
+    border-color: var(--studio_live);
+    border-radius: 7px;
+}
+.btn-mute.checked.hover {
+    background: var(--studio_live_hover);
+    border-color: var(--studio_live_hover);
+}
+
+/* Dialogs and OBS's own windows (Settings, Properties, Filters…), in the
+   Sound Desk's controls. The plugin's dialogs use these too. */
+
+/* The button Enter presses: blue, like the Console's picked state */
+QPushButton:default {
+    background: var(--studio_blue);
+    border-color: var(--studio_blue);
+    color: var(--studio_ink);
+}
+QPushButton:default:hover {
+    background: var(--studio_blue_hover);
+    border-color: var(--studio_blue_hover);
+}
+QPushButton:default:pressed {
+    background: var(--studio_blue_pressed);
+    border-color: var(--studio_blue_pressed);
+}
+QPushButton:default:disabled {
+    background: var(--studio_surface2);
+    border-color: var(--studio_surface2);
+    color: var(--studio_disabled);
+}
+QPushButton:focus,
+QPushButton:default:focus {
+    border-color: var(--studio_blue);
+}
+QPushButton:default:focus {
+    border-color: var(--studio_ink);
+}
+
+/* Check boxes: the Console's round switches, blue when on. Same selectors
+   as Yami's, so they reach exactly what Yami's square boxes reached. */
+QCheckBox::indicator,
+QGroupBox::indicator {
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+}
+QCheckBox::indicator:unchecked,
+QGroupBox::indicator:unchecked {
+    image: none;
+    background: var(--studio_hover);
+}
+QCheckBox::indicator:unchecked:hover,
+QGroupBox::indicator:unchecked:hover {
+    image: none;
+    background: var(--studio_raised);
+}
+QCheckBox::indicator:checked,
+QGroupBox::indicator:checked {
+    image: none;
+    background: var(--studio_blue);
+}
+QCheckBox::indicator:checked:hover,
+QGroupBox::indicator:checked:hover {
+    image: none;
+    background: var(--studio_blue_hover);
+}
+QCheckBox::indicator:checked:disabled,
+QGroupBox::indicator:checked:disabled {
+    image: none;
+    background: var(--studio_blue_dim);
+}
+QCheckBox::indicator:unchecked:disabled,
+QGroupBox::indicator:unchecked:disabled {
+    image: none;
+    background: var(--studio_surface2);
+}
+QCheckBox:focus::indicator {
+    border-color: var(--studio_white);
+}
+QCheckBox:focus::indicator:checked {
+    border-color: var(--studio_ink);
+}
+/* OBS's newer settings rows put Yami's square back on hover and focus */
+idian--CheckBox.keyFocus::indicator,
+idian--Row.hover > idian--CheckBox.row-buddy::indicator,
+idian--CheckBox.keyFocus.checked::indicator,
+idian--Row.hover > idian--CheckBox.row-buddy.checked::indicator {
+    image: none;
+}
+idian--CheckBox::indicator {
+    border-radius: 10px;
+}
+idian--CheckBox.keyFocus::indicator {
+    border-color: var(--studio_white);
+}
+idian--CheckBox.keyFocus.checked::indicator {
+    border-color: var(--studio_ink);
+}
+/* Eye, lock and expand icons stay icons, with no switch behind them */
+.indicator-lock::indicator,
+.indicator-lock::indicator:checked,
+.indicator-lock::indicator:unchecked,
+.indicator-lock::indicator:checked:hover,
+.indicator-lock::indicator:unchecked:hover,
+.indicator-lock::indicator:checked:disabled,
+.indicator-lock::indicator:unchecked:disabled,
+.indicator-visibility::indicator,
+.indicator-visibility::indicator:checked,
+.indicator-visibility::indicator:unchecked,
+.indicator-visibility::indicator:checked:hover,
+.indicator-visibility::indicator:unchecked:hover,
+.indicator-visibility::indicator:checked:disabled,
+.indicator-visibility::indicator:unchecked:disabled,
+.indicator-expand::indicator,
+.indicator-expand::indicator:checked,
+.indicator-expand::indicator:unchecked,
+.indicator-expand::indicator:checked:hover,
+.indicator-expand::indicator:unchecked:hover,
+.indicator-expand::indicator:checked:disabled,
+.indicator-expand::indicator:unchecked:disabled,
+.checkbox-icon::indicator,
+.checkbox-icon::indicator:checked,
+.checkbox-icon::indicator:unchecked,
+.checkbox-icon::indicator:checked:hover,
+.checkbox-icon::indicator:unchecked:hover,
+.checkbox-icon::indicator:checked:disabled,
+.checkbox-icon::indicator:unchecked:disabled {
+    background: transparent;
+    border: none;
+    border-radius: 0px;
+}
+
+/* Group boxes: Console cards */
+QGroupBox {
+    background: var(--studio_card);
+    border-radius: 10px;
+}
+
+/* Tabs: Console controls; the open one blue, text black */
+QTabWidget::pane {
+    border-top: 2px solid var(--studio_line);
+}
+QTabBar::tab,
+QTabBar::tab:top,
+QTabBar::tab:bottom {
+    background: var(--studio_surface2);
+    border: 2px solid transparent;
+    border-radius: 7px;
+    margin: 0px 4px 4px 0px;
+}
+QTabBar::tab:hover {
+    background: var(--studio_hover);
+    border-color: transparent;
+}
+QTabBar::tab:selected {
+    background: var(--studio_blue);
+    color: var(--studio_ink);
+}
+QTabBar::tab:focus {
+    border-color: var(--studio_blue);
+}
+QTabBar::tab:selected:focus {
+    border-color: var(--studio_ink);
+}
